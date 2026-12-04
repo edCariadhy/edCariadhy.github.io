@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getVisibleJournalEntries } from '../utils/journal';
+
+const posts = await getVisibleJournalEntries();
+---
+
+<BaseLayout title="edCariadhy / journal">
+  <p class="intro">
+    Field notes on software design, building an independent agentic software factory, and creating open-source music composition tools from scratch.
+  </p>
+
+  <div class="series-bar">
+    <span>Series:</span>
+    <a href="/series/jiwa/">jiwa</a>
+    <a href="/series/agentic-factory/">agentic-factory</a>
+    <a href="/series/craft/">craft</a>
+    <a href="/series/notes/">notes</a>
+  </div>
+
+  {
+    posts.length === 0 ? (
+      <div class="empty-state">
+        <p>No published entries yet. Drafts live locally until ready.</p>
+      </div>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <div class="post-item-header">
+              <span class="meta">{formatDate(post.data.pubDate)}</span>
+              <a class="post-item-title" href={`/journal/${post.id}/`}>
+                {post.data.title}
+              </a>
+              <span class="meta">/{post.data.series}</span>
+              {post.data.draft && <span class="draft-badge">draft</span>}
+            </div>
+            <p class="post-item-desc">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

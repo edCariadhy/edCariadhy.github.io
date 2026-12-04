@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_SERIES, formatDate, getVisibleJournalEntries, SERIES_META, type SeriesKey } from '../../utils/journal';
+
+export function getStaticPaths() {
+  return ALL_SERIES.map((series) => ({
+    params: { series },
+  }));
+}
+
+const { series } = Astro.params as { series: SeriesKey };
+const meta = SERIES_META[series];
+const posts = (await getVisibleJournalEntries()).filter((post) => post.data.series === series);
+---
+
+<BaseLayout title={`series/${meta.label} — edCariadhy`} description={meta.summary}>
+  <h1>series/{meta.label}</h1>
+  <p class="intro">{meta.summary}</p>
+
+  {
+    posts.length === 0 ? (
+      <div class="empty-state">
+        <p>No published entries in this series yet.</p>
+      </div>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <div class="post-item-header">
+              <span class="meta">{formatDate(post.data.pubDate)}</span>
+              <a class="post-item-title" href={`/journal/${post.id}/`}>
+                {post.data.title}
+              </a>
+              {post.data.draft && <span class="draft-badge">draft</span>}
+            </div>
+            <p class="post-item-desc">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

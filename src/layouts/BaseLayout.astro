@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = 'Organic engineering journal on software design, agentic software factories, and music composition tools.',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="alternate" type="application/rss+xml" title="edCariadhy Journal" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="site-title" href="/">edCariadhy / journal</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Journal</a>
+          <a href="/series/jiwa/" aria-current={currentPath.startsWith('/series/jiwa') ? 'page' : undefined}>jiwa</a>
+          <a href="/series/agentic-factory/" aria-current={currentPath.startsWith('/series/agentic-factory') ? 'page' : undefined}>agentic-factory</a>
+          <a href="/series/craft/" aria-current={currentPath.startsWith('/series/craft') ? 'page' : undefined}>craft</a>
+          <a href="/about/" aria-current={currentPath.startsWith('/about') ? 'page' : undefined}>About</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>Written by hand by Edgar Malewi Cariadhi.</span>
+        <span>
+          <a href="/rss.xml">RSS</a> · <a href="https://github.com/edCariadhy">GitHub</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

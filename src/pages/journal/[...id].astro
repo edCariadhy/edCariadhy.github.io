@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { estimateReadingTime, formatDate, getVisibleJournalEntries, type JournalEntry } from '../../utils/journal';
+
+export async function getStaticPaths() {
+  const posts = await getVisibleJournalEntries();
+  return posts.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: JournalEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const readingTime = estimateReadingTime(entry.body);
+---
+
+<BaseLayout title={`${entry.data.title} — edCariadhy`} description={entry.data.description}>
+  <article>
+    <header class="article-header">
+      <h1>{entry.data.title}</h1>
+      <div class="article-meta meta">
+        <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time>
+        <span>·</span>
+        <a href={`/series/${entry.data.series}/`}>series/{entry.data.series}</a>
+        <span>·</span>
+        <span>{readingTime}</span>
+        {entry.data.draft && <span class="draft-badge">draft</span>}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <p style="margin-top: 2.5rem;">
+    <a href="/">← Back to journal</a>
+  </p>
+</BaseLayout>
