@@ -1,21 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ALL_SERIES, formatDate, getVisibleJournalEntries, SERIES_META, type SeriesKey } from '../../utils/journal';
+import { formatDate, getActiveSeries, getVisibleJournalEntries, type JournalEntry } from '../../utils/journal';
 
-export function getStaticPaths() {
-  return ALL_SERIES.map((series) => ({
-    params: { series },
+export async function getStaticPaths() {
+  const posts = await getVisibleJournalEntries();
+  const activeSeries = getActiveSeries(posts);
+
+  return activeSeries.map((s) => ({
+    params: { series: s.slug },
+    props: {
+      series: s.slug,
+      posts: posts.filter((p) => p.data.series === s.slug),
+    },
   }));
 }
 
-const { series } = Astro.params as { series: SeriesKey };
-const meta = SERIES_META[series];
-const posts = (await getVisibleJournalEntries()).filter((post) => post.data.series === series);
+interface Props {
+  series: string;
+  posts: JournalEntry[];
+}
+
+const { series, posts } = Astro.props;
 ---
 
-<BaseLayout title={`series/${meta.label} — edCariadhy`} description={meta.summary}>
-  <h1>series/{meta.label}</h1>
-  <p class="intro">{meta.summary}</p>
+<BaseLayout title={`series/${series} — edCariadhy`} description={`Journal entries in series/${series}.`}>
+  <h1>series/{series}</h1>
 
   {
     posts.length === 0 ? (
@@ -39,4 +48,8 @@ const posts = (await getVisibleJournalEntries()).filter((post) => post.data.seri
       </ul>
     )
   }
+
+  <p style="margin-top: 2.5rem;">
+    <a href="/series/">← All series</a>
+  </p>
 </BaseLayout>

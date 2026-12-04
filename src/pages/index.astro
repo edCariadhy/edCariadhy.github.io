@@ -1,22 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, getVisibleJournalEntries } from '../utils/journal';
+import { formatDate, getActiveSeries, getVisibleJournalEntries } from '../utils/journal';
 
 const posts = await getVisibleJournalEntries();
+const activeSeries = getActiveSeries(posts);
 ---
 
 <BaseLayout title="edCariadhy / journal">
   <p class="intro">
-    Field notes on software design, building an independent agentic software factory, and creating open-source music composition tools from scratch.
+    Organic notes on software design, systems, open-source tools, and engineering craft.
   </p>
 
-  <div class="series-bar">
-    <span>Series:</span>
-    <a href="/series/jiwa/">jiwa</a>
-    <a href="/series/agentic-factory/">agentic-factory</a>
-    <a href="/series/craft/">craft</a>
-    <a href="/series/notes/">notes</a>
-  </div>
+  {
+    activeSeries.length > 0 && (
+      <div class="series-bar">
+        <span>Series:</span>
+        {activeSeries.map((s) => (
+          <a href={`/series/${s.slug}/`}>{s.slug}</a>
+        ))}
+      </div>
+    )
+  }
 
   {
     posts.length === 0 ? (
@@ -32,7 +36,7 @@ const posts = await getVisibleJournalEntries();
               <a class="post-item-title" href={`/journal/${post.id}/`}>
                 {post.data.title}
               </a>
-              <span class="meta">/{post.data.series}</span>
+              {post.data.series && <span class="meta">/{post.data.series}</span>}
               {post.data.draft && <span class="draft-badge">draft</span>}
             </div>
             <p class="post-item-desc">{post.data.description}</p>

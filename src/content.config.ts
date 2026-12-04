@@ -11,7 +11,10 @@ const journal = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    series: z.enum(['jiwa', 'agentic-factory', 'craft', 'notes']).default('craft'),
+    series: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Series must be lowercase kebab-case')
+      .optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

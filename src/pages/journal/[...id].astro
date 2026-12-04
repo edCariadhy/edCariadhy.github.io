@@ -26,8 +26,12 @@ const readingTime = estimateReadingTime(entry.body);
       <h1>{entry.data.title}</h1>
       <div class="article-meta meta">
         <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time>
-        <span>·</span>
-        <a href={`/series/${entry.data.series}/`}>series/{entry.data.series}</a>
+        {entry.data.series && (
+          <>
+            <span>·</span>
+            <a href={`/series/${entry.data.series}/`}>series/{entry.data.series}</a>
+          </>
+        )}
         <span>·</span>
         <span>{readingTime}</span>
         {entry.data.draft && <span class="draft-badge">draft</span>}

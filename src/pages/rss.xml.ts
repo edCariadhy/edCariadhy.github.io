@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'edCariadhy / journal',
-    description: 'Organic engineering notes on software design, agentic software factories, and music composition tools.',
+    description: 'Organic engineering notes on software design, systems, open-source tools, and craft.',
     site: context.site ?? 'https://edCariadhy.github.io',
     items: posts.map((post) => ({
       title: post.data.title,

@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Organic engineering journal on software design, agentic software factories, and music composition tools.',
+  description = 'Personal engineering journal on software design, systems, open-source tools, and craft.',
   currentPath = Astro.url.pathname,
 } = Astro.props;
 ---
@@ -35,9 +35,7 @@ const {
         <a class="site-title" href="/">edCariadhy / journal</a>
         <nav class="site-nav" aria-label="Primary">
           <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Journal</a>
-          <a href="/series/jiwa/" aria-current={currentPath.startsWith('/series/jiwa') ? 'page' : undefined}>jiwa</a>
-          <a href="/series/agentic-factory/" aria-current={currentPath.startsWith('/series/agentic-factory') ? 'page' : undefined}>agentic-factory</a>
-          <a href="/series/craft/" aria-current={currentPath.startsWith('/series/craft') ? 'page' : undefined}>craft</a>
+          <a href="/series/" aria-current={currentPath.startsWith('/series') ? 'page' : undefined}>Series</a>
           <a href="/about/" aria-current={currentPath.startsWith('/about') ? 'page' : undefined}>About</a>
         </nav>
       </header>
