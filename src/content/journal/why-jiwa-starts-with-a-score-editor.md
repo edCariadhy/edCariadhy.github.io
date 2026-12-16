@@ -1,10 +1,10 @@
 ---
 title: "Why jiwa Starts With a Score Editor"
 description: "My thought process on setting up agentic score editor/builder"
-pubDate: 2026-12-05
+pubDate: 2026-12-16
 series: jiwa
 tags: ["music", "software-design", "agents"]
-draft: true
+draft: false
 ---
 
 It was a few months ago, when I started to use Gemini to generate a song for my wife's birthday. I prompted Gemini a few times until it got it right and then I got a 30s ballad for her. That prompting and describing the music to an AI took me back to my experience of composing / arranging music scores for my college faculty choir club. 
